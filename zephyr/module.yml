@@ -1,5 +1,5 @@
 name: wasm-micro-runtime
 
 build:
-  cmake-ext: True
-  kconfig-ext: True
+  cmake: zephyr 
+  kconfig: zephyr/Kconfig

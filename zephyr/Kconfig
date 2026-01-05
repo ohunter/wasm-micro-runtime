@@ -1,0 +1,158 @@
+menuconfig WAMR
+  bool "WASM Micro Runtime"
+
+if WAMR
+ choice
+   prompt "WAMR Build Target"
+   default WAMR_BUILD_TARGET_X86_64 if (ARCH_POSIX && 64BIT) || X86_64
+   # default WAMR_BUILD_TARGET_AARCH64 if CPU_CORTEX
+   default WAMR_BUILD_TARGET_THUMB if CPU_CORTEX_M && ISA_THUMB2
+   default WAMR_BUILD_TARGET_X86_32 if ARCH_POSIX || X86
+
+ config WAMR_BUILD_TARGET_X86_32
+   bool "x86_32"
+
+ config WAMR_BUILD_TARGET_X86_64
+   bool "x86_64"
+
+ config WAMR_BUILD_TARGET_AARCH64
+   bool "AARCH64"
+
+ config WAMR_BUILD_TARGET_ARM
+   bool "ARM"
+
+ config WAMR_BUILD_TARGET_THUMB
+   bool "THUMB"
+
+ config WAMR_BUILD_TARGET_MIPS
+   bool "MIPS"
+
+ config WAMR_BUILD_TARGET_XTENSA
+   bool "XTENSA"
+
+ config WAMR_BUILD_TARGET_RISCV64
+   bool "RISCV64"
+
+ config WAMR_BUILD_TARGET_RISCV32
+   bool "RISCV32"
+
+ endchoice
+
+ config WAMR_BUILD_TARGET
+   string
+   default "X86_32" if WAMR_BUILD_TARGET_X86_32
+   default "X86_64" if WAMR_BUILD_TARGET_X86_64
+   default "AARCH64" if WAMR_BUILD_TARGET_AARCH64
+   default "ARM" if WAMR_BUILD_TARGET_ARM
+   default "THUMB" if WAMR_BUILD_TARGET_THUMB
+   default "MIPS" if WAMR_BUILD_TARGET_MIPS
+   default "XTENSA" if WAMR_BUILD_TARGET_XTENSA
+   default "RISCV64" if WAMR_BUILD_TARGET_RISCV64
+   default "RISCV32" if WAMR_BUILD_TARGET_RISCV32
+
+ config WAMR_BUILD_INTERPRETER
+   bool "Build interpreter"
+   default y
+
+ config WAMR_BUILD_AOT
+   bool "Build ahead-of-time compiler"
+   default y
+
+ config WAMR_BUILD_JIT
+   bool "Build just-in-time compiler"
+   default n
+
+ config WAMR_ENABLE_FAST_JIT
+   bool "Enable fast just-in-time compiler"
+   default n
+   depends on WAMR_BUILD_JIT
+
+ config WAMR_ENABLE_LIBC_BUILTINS
+   bool "Enable support for libc builtins"
+   default y
+
+ config WAMR_ENABLE_WASI
+   bool "Enable support for WASI"
+   depends on FILE_SYSTEM_LITTLEFS
+   default n
+
+ config WAMR_ENABLE_FAST_INTERPRETER
+   bool "Enable fast interpreter"
+   default y
+   depends on WAMR_BUILD_INTERPRETER
+
+ config WAMR_ENABLE_MULTI_MODULE
+   bool "Enable support for multiple modules"
+   default n
+
+ config WAMR_ENABLE_PTHREAD
+   bool "Enable support for pthread"
+   default n
+
+ config WAMR_ENABLE_WASI_THREADS
+   bool "Enable support for WASI threads"
+   default n
+   depends on WAMR_ENABLE_WASI
+
+ config WAMR_ENABLE_COPY_CALL_STACK
+   bool "Enable copy call stack"
+   default n
+
+ config WAMR_ENABLE_MINI_LOADER
+   bool "Enable support for mini loader"
+   default y
+
+ config WAMR_ENABLE_SIMD
+   bool "Enable support for SIMD"
+   default y
+
+ config WAMR_ENABLE_REF_TYPES
+   bool "Enable support for reference types"
+   default y
+
+ config WAMR_ENABLE_BULK_MEMORY
+    bool "Enable Bulk Memory Operation"
+    default y
+
+ config WAMR_ENABLE_BULK_MEMORY_OPT
+    bool "Enable Bulk-memory-opt"
+    default y
+
+ config WAMR_ENABLE_CALL_INDIRECT_OVERLONG
+    bool "Enable Call-indirect-overlong"
+    default y
+
+ config WAMR_ENABLE_EXTENDED_CONST_EXPR
+    bool "Enable Extended Constant Expressions"
+    default n
+
+ config WAMR_ENABLE_GC
+    bool "Enable Garbage Collection"
+    default n
+
+ config WAMR_ENABLE_EXCE_HANDLING
+    bool "Enable Legacy Exception Handling"
+    default n
+
+ config WAMR_ENABLE_MEMORY64
+    bool "Enable 64-bit Memory"
+    default n
+
+ config WAMR_ENABLE_MULTI_MEMORY
+    bool "Enable Multiple Memories"
+    default n
+
+ config WAMR_ENABLE_STRINGREF
+    bool "Enable Reference-Typed Strings"
+    default n
+
+ config WAMR_ENABLE_TAIL_CALL
+    bool "Enable Tail Call"
+    default n
+
+ config WAMR_ENABLE_SHARED_MEMORY
+    bool "Enable shared memory"
+    default n
+
+
+endif #WAMR
