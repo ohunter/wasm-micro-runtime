@@ -56,8 +56,10 @@ int
 bh_platform_init()
 {
 #ifndef CONFIG_USERSPACE
+#ifdef CONFIG_STDOUT_CONSOLE
     /* Enable printf() in Zephyr */
     __stdout_hook_install(_stdout_hook_iwasm);
+#endif
 #endif
 
 #if WASM_ENABLE_AOT != 0
