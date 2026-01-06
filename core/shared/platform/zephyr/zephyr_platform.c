@@ -6,6 +6,7 @@
 
 #include "platform_api_vmcore.h"
 #include "platform_api_extension.h"
+#include <zephyr/sys/libc-hooks.h>
 
 /* function pointers for executable memory management */
 static exec_mem_alloc_func_t exec_mem_alloc_func = NULL;
@@ -55,7 +56,6 @@ int
 bh_platform_init()
 {
 #ifndef CONFIG_USERSPACE
-    extern void __stdout_hook_install(int (*hook)(int));
     /* Enable printf() in Zephyr */
     __stdout_hook_install(_stdout_hook_iwasm);
 #endif
